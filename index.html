@@ -17,38 +17,40 @@
   <main id="views">
     <section id="view-ledger" class="view active">
       <h1>記帳</h1>
-      <p class="placeholder">日常開銷同收入(第 3 階段)</p>
+      <div class="seg" id="mode-seg">
+        <button data-mode="month" class="on">月</button><button data-mode="year">全年</button>
+      </div>
+      <div class="period">
+        <button id="prev" aria-label="上一段">‹</button>
+        <span id="period-label"></span>
+        <button id="next" aria-label="下一段">›</button>
+      </div>
+      <div class="card" id="summary"></div>
+      <div class="seg" id="kind-seg">
+        <button data-kind="expense" class="on">支出</button><button data-kind="income">收入</button>
+      </div>
+      <div class="card" id="pie-card"></div>
+      <div id="detail"></div>
+      <button id="fab" aria-label="新增記錄">＋</button>
     </section>
     <section id="view-stocks" class="view">
       <h1>股票</h1>
-      <p class="placeholder">買賣、股息、持倉(第 4 階段)</p>
+      <p class="placeholder">存入資金、買賣、股息、持倉(第 4 階段)</p>
     </section>
     <section id="view-reports" class="view">
       <h1>報表</h1>
-      <p class="placeholder">月度收支同投資總覽(第 6 階段)</p>
+      <p class="placeholder">投資總覽及其他報表(後續階段)</p>
     </section>
     <section id="view-settings" class="view">
       <h1>設定</h1>
-      <p class="placeholder">基準幣種、成本方法、備份(後續階段)</p>
-      <!-- 驗證用,日後可移除 -->
+      <div class="card" id="recurring-card"></div>
+      <div class="card" id="category-card"></div>
       <div class="card">
         <div>程式版本:<span id="app-version">-</span></div>
         <div>離線快取:<span id="sw-status">檢查中…</span></div>
         <div>運行模式:<span id="display-mode">-</span></div>
-        <!-- 第 2 階段新增 -->
         <div>資料庫:<span id="db-status">啟動中…</span></div>
         <div>持久儲存:<span id="persist-status">檢查中…</span></div>
-      </div>
-      <!-- 第 2 階段新增:資料層測試,第 3 階段後可移除 -->
-      <div class="card">
-        <strong>資料層測試</strong>
-        <div class="btn-row">
-          <button class="btn" id="t-add">新增測試記錄</button>
-          <button class="btn" id="t-edit">修改最新一筆</button>
-          <button class="btn" id="t-list">列出記錄</button>
-          <button class="btn danger" id="t-del">刪除全部測試記錄</button>
-        </div>
-        <pre id="t-out">按上面按鈕測試</pre>
       </div>
     </section>
   </main>
@@ -60,7 +62,14 @@
     <button class="tab" data-view="view-settings"><span class="ico">⚙️</span>設定</button>
   </nav>
 
-  <!-- 第 2 階段新增:Dexie 必須喺 app.js 之前載入 -->
+  <div id="sheet" class="sheet hidden">
+    <div class="sheet-panel">
+      <div class="sheet-head"><strong id="sheet-title"></strong><button id="sheet-close" aria-label="關閉">✕</button></div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+  <div id="toast"></div>
+
   <script src="dexie.min.js"></script>
   <script type="module" src="app.js"></script>
 </body>
