@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>記帳同投資</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="記帳">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="views">
+    <section id="view-ledger" class="view active">
+      <h1>記帳</h1>
+      <p class="placeholder">日常開銷同收入(第 3 階段)</p>
+    </section>
+    <section id="view-stocks" class="view">
+      <h1>股票</h1>
+      <p class="placeholder">買賣、股息、持倉(第 4 階段)</p>
+    </section>
+    <section id="view-reports" class="view">
+      <h1>報表</h1>
+      <p class="placeholder">月度收支同投資總覽(第 6 階段)</p>
+    </section>
+    <section id="view-settings" class="view">
+      <h1>設定</h1>
+      <p class="placeholder">基準幣種、成本方法、備份(後續階段)</p>
+      <!-- 以下為第 1 階段驗證用,日後可移除 -->
+      <div class="card">
+        <div>程式版本:<span id="app-version">-</span></div>
+        <div>離線快取:<span id="sw-status">檢查中…</span></div>
+        <div>運行模式:<span id="display-mode">-</span></div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="tabbar">
+    <button class="tab active" data-view="view-ledger"><span class="ico">📒</span>記帳</button>
+    <button class="tab" data-view="view-stocks"><span class="ico">📈</span>股票</button>
+    <button class="tab" data-view="view-reports"><span class="ico">📊</span>報表</button>
+    <button class="tab" data-view="view-settings"><span class="ico">⚙️</span>設定</button>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
