@@ -328,3 +328,6 @@ export async function start(created) {
   await renderRecurring();
   if (created) toast(`已自動加入 ${created} 筆固定開支`);
 }
+
+// 第 4 階段:俾 stocks.js 共用
+export { toast, openSheet, closeSheet, esc, setSeg };

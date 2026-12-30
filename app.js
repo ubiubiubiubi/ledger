@@ -45,6 +45,12 @@ Promise.all([import('./db.js'), import('./ui.js'), import('./calc.js')]).then(as
   let created = 0;
   try { created = await store.generateRecurring(calc.todayStr()); } catch (err) { console.error(err); }
   await ui.start(created);
+  try {
+    const stocks = await import('./stocks.js');
+    await stocks.start();
+  } catch (err) {
+    $('st-body').textContent = '股票功能載入失敗:' + err.message;
+  }
 }).catch(err => {
   $('db-status').textContent = '載入失敗:' + err.message;
 });

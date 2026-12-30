@@ -53,8 +53,26 @@ function validate(name, o) {
   }
   if (name === 'stock_trades') {
     if (!DATE_RE.test(o.date)) throw new Error('日期格式須為 YYYY-MM-DD');
+    if (!/^[A-Z0-9.\-]{1,12}$/.test(o.symbol || '')) throw new Error('股票代號格式不正確(只可用英文字母、數字、. 或 -)');
     if (!(o.shares > 0)) throw new Error('股數須大於 0');
+    if (!(o.price > 0)) throw new Error('單價須大於 0');
+    if (!Number.isInteger(o.fee) || o.fee < 0) throw new Error('手續費不正確');
     if (!['buy', 'sell'].includes(o.side)) throw new Error('買/賣類型不正確');
+  }
+  if (name === 'dividends') {
+    if (!DATE_RE.test(o.date)) throw new Error('日期格式須為 YYYY-MM-DD');
+    if (!/^[A-Z0-9.\-]{1,12}$/.test(o.symbol || '')) throw new Error('股票代號格式不正確');
+    if (!Number.isInteger(o.amount) || o.amount <= 0) throw new Error('股息金額須大於 0');
+    if (!Number.isInteger(o.tax) || o.tax < 0 || o.tax > o.amount) throw new Error('預扣稅不正確(不可大於股息)');
+  }
+  if (name === 'deposits') {
+    if (!DATE_RE.test(o.date)) throw new Error('日期格式須為 YYYY-MM-DD');
+    if (!Number.isInteger(o.amount) || o.amount <= 0) throw new Error('金額須大於 0');
+    if (!['deposit', 'withdraw'].includes(o.kind)) throw new Error('類型不正確');
+  }
+  if (name === 'prices') {
+    if (!o.symbol) throw new Error('缺少股票代號');
+    if (!(o.price > 0)) throw new Error('股價須大於 0');
   }
   if (name === 'recurring') {
     if (!o.name || !o.name.trim()) throw new Error('請輸入名稱');
@@ -69,6 +87,7 @@ function validate(name, o) {
 
 export const add    = (name, obj) => { validate(name, obj); return table(name).add(obj); };
 export const get    = (name, id)  => table(name).get(id);
+export const put    = (name, obj) => { validate(name, obj); return table(name).put(obj); };
 export const list   = (name)      => table(name).toArray();
 export const count  = (name)      => table(name).count();
 export const update = async (name, id, changes) => {

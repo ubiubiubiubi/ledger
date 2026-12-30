@@ -31,11 +31,19 @@
       </div>
       <div class="card" id="pie-card"></div>
       <div id="detail"></div>
-      <button id="fab" aria-label="新增記錄">＋</button>
+      <button id="fab" class="fab" aria-label="新增記錄">＋</button>
     </section>
     <section id="view-stocks" class="view">
       <h1>股票</h1>
-      <p class="placeholder">存入資金、買賣、股息、持倉(第 4 階段)</p>
+      <div class="seg" id="st-sub">
+        <button data-sub="holdings" class="on">持倉</button><button data-sub="trades">交易</button><button data-sub="divs">股息</button><button data-sub="deposits">存入</button>
+      </div>
+      <div id="st-bar">
+        <div class="seg" id="cur-seg"><button data-cur="USD" class="on">USD</button><button data-cur="HKD">HKD</button></div>
+        <div class="fxline"><span id="fx-text">匯率:未有</span><button class="btn small" id="fx-refresh">更新匯率</button></div>
+      </div>
+      <div id="st-body"></div>
+      <button id="fab2" class="fab" aria-label="新增">＋</button>
     </section>
     <section id="view-reports" class="view">
       <h1>報表</h1>
@@ -45,6 +53,7 @@
       <h1>設定</h1>
       <div class="card" id="recurring-card"></div>
       <div class="card" id="category-card"></div>
+      <div class="card" id="stock-settings"></div>
       <div class="card">
         <div>程式版本:<span id="app-version">-</span></div>
         <div>離線快取:<span id="sw-status">檢查中…</span></div>

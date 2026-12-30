@@ -1,5 +1,5 @@
 // 每次更新任何檔案後,都要改呢個版本號
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE_NAME = 'ledger-' + CACHE_VERSION;
 
 // 快取檔案清單(新增檔案時要加落去)
@@ -10,6 +10,7 @@ const ASSETS = [
   './app.js',
   './ui.js',
   './calc.js',
+  './stocks.js',
   './db.js',
   './dexie.min.js',
   './manifest.webmanifest',

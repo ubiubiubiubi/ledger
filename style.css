@@ -89,7 +89,7 @@ h1 { margin: 0 0 12px; font-size: 26px; }
 .card-head { display: flex; justify-content: space-between; align-items: center; }
 
 /* 新增按鈕 */
-#fab {
+.fab {
   position: fixed; right: 18px; z-index: 10;
   bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 16px);
   width: 58px; height: 58px; border-radius: 50%; border: 0;
@@ -124,3 +124,19 @@ h1 { margin: 0 0 12px; font-size: 26px; }
   font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .2s;
 }
 #toast.show { opacity: 1; }
+
+/* 第 4 階段:股票 */
+.fxline { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 14px; color: var(--muted); }
+.kv { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; font-size: 16px; }
+.kv span small { color: var(--muted); font-size: 12px; }
+.kv b { font-variant-numeric: tabular-nums; text-align: right; }
+.hold { cursor: pointer; }
+.hold-h { display: flex; justify-content: space-between; align-items: baseline; font-size: 19px; margin-bottom: 4px; }
+.hold-h span { font-size: 14px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { min-width: 44px; min-height: 36px; padding: 0 12px; border: 1px solid #d1d5db; border-radius: 18px; background: #fff; font-size: 15px; color: var(--muted); }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip.all { border-style: dashed; color: var(--accent); }
+.setrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; }
+.setrow select { min-height: 40px; padding: 4px 8px; font-size: 16px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; }
+.ri-amt .ri-sub { text-align: right; font-weight: 400; }
