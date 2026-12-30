@@ -30,11 +30,25 @@
     <section id="view-settings" class="view">
       <h1>設定</h1>
       <p class="placeholder">基準幣種、成本方法、備份(後續階段)</p>
-      <!-- 以下為第 1 階段驗證用,日後可移除 -->
+      <!-- 驗證用,日後可移除 -->
       <div class="card">
         <div>程式版本:<span id="app-version">-</span></div>
         <div>離線快取:<span id="sw-status">檢查中…</span></div>
         <div>運行模式:<span id="display-mode">-</span></div>
+        <!-- 第 2 階段新增 -->
+        <div>資料庫:<span id="db-status">啟動中…</span></div>
+        <div>持久儲存:<span id="persist-status">檢查中…</span></div>
+      </div>
+      <!-- 第 2 階段新增:資料層測試,第 3 階段後可移除 -->
+      <div class="card">
+        <strong>資料層測試</strong>
+        <div class="btn-row">
+          <button class="btn" id="t-add">新增測試記錄</button>
+          <button class="btn" id="t-edit">修改最新一筆</button>
+          <button class="btn" id="t-list">列出記錄</button>
+          <button class="btn danger" id="t-del">刪除全部測試記錄</button>
+        </div>
+        <pre id="t-out">按上面按鈕測試</pre>
       </div>
     </section>
   </main>
@@ -46,6 +60,8 @@
     <button class="tab" data-view="view-settings"><span class="ico">⚙️</span>設定</button>
   </nav>
 
+  <!-- 第 2 階段新增:Dexie 必須喺 app.js 之前載入 -->
+  <script src="dexie.min.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

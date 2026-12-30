@@ -41,3 +41,15 @@ h1 { margin: 0 0 12px; font-size: 26px; }
 }
 .tab .ico { font-size: 22px; line-height: 1; }
 .tab.active { color: var(--accent); font-weight: 600; }
+
+/* 第 2 階段新增:資料層測試 */
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.btn {
+  flex: 1 1 45%; min-height: 44px; border: 0; border-radius: 10px;
+  background: var(--accent); color: #fff; font-size: 15px;
+}
+.btn.danger { background: #b91c1c; }
+#t-out {
+  margin: 0; padding: 10px; background: #f3f4f6; border-radius: 8px;
+  font-size: 13px; line-height: 1.5; white-space: pre-wrap; word-break: break-all;
+}
